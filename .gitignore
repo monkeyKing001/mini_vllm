@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+dist/
+build/
+*.whl
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Testing / Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+
+# Ruff
+.ruff_cache/
+
+# Benchmarks output
+benchmarks/results/
+
+# Model weights (don't commit large files)
+*.bin
+*.safetensors
+*.pt
+*.pth
+models/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environment
+.env
+.env.local
