@@ -1,110 +1,94 @@
 # mini-vllm
 
-A minimal but functionally complete LLM inference engine, built by reimplementing the core architecture of [vLLM](https://github.com/vllm-project/vllm).
+> [!TIP]
+> **Ask your agents (GEMINI/CLAUDE)!**
+> If you are new to this project, ask your agent:
+> "What is this project and how can I develop or participate in this project?"
 
-## Purpose
+---
 
-Inference optimization engineer로서 LLM inference engine의 핵심 기술을 깊이 이해하기 위한 학습 프로젝트.
+[한국어 버전 (Korean Version)](./README.ko.md)
 
-- PagedAttention, Continuous Batching, KV Cache 관리
-- Triton 커널, CUDA Graph 최적화
-- Multi-process architecture (Worker/Executor, ZMQ + SharedMemory IPC)
-- Distributed inference (TP, PP, DP, EP)
-- Prefix Caching, Chunked Prefill, Speculative Decoding
+`mini-vllm` is a learning project to rebuild the core architecture of [vLLM](https://github.com/vllm-project/vllm) from scratch.
 
-## Target Model
+## 🎯 Project Goals
 
-GPT-2 124M (또는 동급 Tiny LLM) — GPU 요구사항을 최소화하여 엔진 로직에 집중.
+The objective is for an Inference Optimization Engineer to deeply understand the core technologies of LLM inference engines. By targeting Tiny LLMs (e.g., GPT-2 124M), we focus entirely on the engine's software logic and architectural optimization rather than hardware memory bottlenecks.
 
-## Project Structure
+Key implementation goals:
+- **Memory Management**: PagedAttention, KV Cache management, and BlockSpaceManager.
+- **Inference Optimization**: Continuous Batching, Triton kernel development, and CUDA Graph.
+- **System Architecture**: Multi-process design with IPC using ZMQ and SharedMemory.
+- **Distributed Inference**: Tensor Parallelism (TP), Pipeline Parallelism (PP), etc.
 
-```
-mini-vllm/
-├── docs/                    # 프로젝트 문서
-│   ├── plan.md              # 전체 로드맵 (12 milestones, ~13 weeks)
-│   ├── progress.md          # 진행상황 추적
-│   ├── architecture.md      # vLLM 아키텍처 참조 맵
-│   ├── learnings/           # 주차별 학습 내용
-│   └── reviews/             # 마일스톤별 코드 리뷰
-├── mini_vllm/               # 구현 코드
-│   ├── core/                # Scheduler, Block Manager, KV Cache
-│   ├── engine/              # LLMEngine, AsyncEngine, EngineCore
-│   ├── worker/              # Worker, Executor
-│   ├── attention/           # PagedAttention (PyTorch + Triton)
-│   ├── distributed/         # TP, PP, DP, EP, NCCL
-│   ├── entrypoints/         # HTTP API, CLI
-│   └── spec_decode/         # Speculative Decoding
-├── tests/                   # Test suites (AI-generated)
-├── benchmarks/              # Performance measurement
-└── kernels/                 # Triton kernels
-```
+## 🛠️ Requirements
 
-## Milestones
+- **OS**: Linux (Recommended)
+- **Python**: 3.12 or higher
+- **Package Manager**: [`uv`](https://astral.sh/uv) (Required)
+- **GPU**: CUDA-capable GPU (Recommended for Triton and acceleration features)
 
-| # | Milestone | Phase | Status |
-|---|-----------|-------|--------|
-| M1 | Tokenization & Naive Generation | Foundations | Not Started |
-| M2 | KV Cache & Prefill/Decode | Foundations | Not Started |
-| M3 | Scheduler & Continuous Batching | Core Engine | Not Started |
-| M4 | Triton Kernels & CUDA Graph | Core Engine | Not Started |
-| M5 | PagedAttention & Memory Management | Core Innovation | Not Started |
-| M6 | Worker/Executor, Multi-Process, IPC | System Architecture | Not Started |
-| M7 | API Server & Engine Integration | System Architecture | Not Started |
-| M8 | Tensor Parallelism & Pipeline Parallelism | Distributed | Not Started |
-| M9 | DP, EP, DP Coordinator | Distributed | Not Started |
-| M10 | Prefix Caching & Chunked Prefill | Advanced | Not Started |
-| M11 | Speculative Decoding | Advanced | Not Started |
-| M12 | Beam Search, EPLB, Benchmarks | Optional | Not Started |
+## ⚙️ Installation
 
-## Workflow
+This project uses `uv` for fast Python package management.
 
-1. **AI** provides interface specs + test suite at milestone start (on request)
-2. **Human** writes the implementation code
-3. **Human** runs tests, confirms passing
-4. **Human** requests code review → **AI** reviews
-5. **Both** document learnings and feedback
-
-See [docs/plan.md](docs/plan.md) for full details.
-
-## Development Setup
-
-This project uses [`uv`](https://github.com/astral-sh/uv) as the fast Python package manager and environment resolver.
-
-1. **Install uv** (if not installed):
+1. **Install uv** (if not already installed):
    ```bash
    curl -LsSf https://astral.sh/uv/install.sh | sh
    ```
 
-2. **Initialize environment**:
+2. **Setup Environment**:
    ```bash
-   # Sync dependencies and create .venv
+   # Clone the repository
+   git clone https://github.com/your-repo/mini-vllm.git
+   cd mini-vllm
+
+   # Sync dependencies and create virtual environment
    uv sync
-   
-   # Or add new dependencies later
-   # uv add torch transformers
    ```
 
-3. **Code Quality Commands**:
-   ```bash
-   uv run ruff check mini_vllm/     # Lint
-   uv run ruff format mini_vllm/    # Auto-format
-   uv run pytest                    # Run tests
-   ```
+## 🧪 Running Tests
 
-## Running the Engine
-
-*(CLI will be available from M7 onwards)*
+Each milestone is developed following a Test-Driven Development (TDD) approach.
 
 ```bash
-# Example usage (future state)
-uv run python -m mini_vllm.entrypoints.cli serve --model gpt2
+# Run all tests
+uv run pytest
+
+# Run a specific test file (e.g., M1 Tokenization)
+uv run pytest tests/test_m01_tokenization.py
 ```
 
-## Requirements
+## 📚 Project Structure & Documentation
 
-- Python 3.12+ (managed via `uv`)
-- PyTorch 2.0+
-- Triton (for M4+)
-- FastAPI, uvicorn (for M7+)
-- pyzmq (for M6+)
-- NCCL (for M8+)
+- `docs/plan.md`: Detailed roadmap of all 12 milestones.
+- `docs/architecture.md`: Reference map between this project and the real vLLM V1 architecture.
+- `docs/progress.md`: Track current progress and milestone status.
+- `docs/learnings/`: Weekly learning logs and technical retrospectives.
+- `docs/reviews/`: Code review summaries for each completed milestone.
+
+## 🚀 Workflow
+
+The project follows a collaborative workflow between the developer and an AI agent:
+
+1. **Design & Test**: At the start of a milestone, the AI provides interface specifications and `pytest` code.
+2. **Implementation**: The human developer writes the actual implementation logic.
+3. **Validation**: Confirm the implementation passes the provided tests.
+4. **Review**: Request a code review from the AI to align with vLLM's production standards.
+
+---
+
+## 🗺️ Milestones
+
+1. **M1**: Tokenization & Naive Generation
+2. **M2**: KV Cache & Prefill/Decode
+3. **M3**: Scheduler & Continuous Batching
+4. **M4**: Triton Kernels & CUDA Graph
+5. **M5**: PagedAttention & Memory Management
+6. **M6**: Worker/Executor, Multi-Process, IPC
+7. **M7**: API Server & Engine Integration
+8. **M8**: TP & PP
+9. **M9**: DP, EP, DP Coordinator
+10. **M10**: Prefix Caching & Chunked Prefill
+11. **M11**: Speculative Decoding
+12. **M12**: Beam Search & Benchmarks
