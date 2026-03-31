@@ -8,7 +8,7 @@
 
 | Phase | Milestone | Status | Start | End | Notes |
 |-------|-----------|--------|-------|-----|-------|
-| 1 | M1: Tokenization & Naive Generation | Not Started | - | - | |
+| 1 | M1: Tokenization & Naive Generation | In Progress | 2026-03-31 | - | |
 | 1 | M2: KV Cache & Prefill/Decode | Not Started | - | - | |
 | 2 | M3: Scheduler & Continuous Batching | Not Started | - | - | |
 | 2 | M4: Triton Kernels & CUDA Graph | Not Started | - | - | |

@@ -3,7 +3,10 @@ name = "mini-vllm"
 version = "0.1.0"
 description = "A minimal LLM inference engine, reimplementing vLLM core architecture"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "torch>=2.11.0",
+    "transformers>=5.4.0",
+]
 
 [dependency-groups]
 dev = [

@@ -1,0 +1,17 @@
+# Default main agent (Sisyphus)
+OMO_DEFAULT_MODEL=google/gemini-3-flash-preview
+
+# The smartest model for architecture, debugging, and review
+OMO_ORACLE_MODEL=google/gemini-3-pro-preview
+OMO_MOMUS_MODEL=google/gemini-3-pro-preview
+OMO_METIS_MODEL=google/gemini-3-pro-preview
+OMO_DEEP_MODEL=google/gemini-3-pro-preview
+OMO_ULTRABRAIN_MODEL=google/gemini-3-pro-preview
+OMO_ARTISTRY_MODEL=google/gemini-3-pro-preview
+
+# Fast, large-context models for parallel research and simple tasks
+OMO_EXPLORE_MODEL=google/gemini-2.5-flash
+OMO_LIBRARIAN_MODEL=google/gemini-2.5-flash
+OMO_QUICK_MODEL=google/gemini-2.5-flash
+OMO_VISUAL_MODEL=google/gemini-2.5-flash
+OMO_WRITING_MODEL=google/gemini-2.5-flash
